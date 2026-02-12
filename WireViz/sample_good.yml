@@ -1,0 +1,85 @@
+connectors:
+  CON1:
+    pins: [1,2,3,4,5,6]
+  CON2:
+    pins: [1,2,3,4]
+  LOOSE:
+    pins: [1]
+
+cables:
+  RED_LONG:
+    show_name: false
+    gauge: 12 AWG
+    colors: [RD]
+    wirecount: 1
+    length: 100 mm
+  RED_SHORT:
+    show_name: false
+    gauge: 12 AWG
+    colors: [RD]
+    wirecount: 1
+    length: 50 mm
+  BLACK:
+    show_name: false
+    gauge: 12 AWG
+    colors: [BK]
+    wirecount: 1
+    length: 150 mm
+  GROUND:
+    show_name: false
+    gauge: 12 AWG
+    colors: [GNYE]
+    wirecount: 1
+    length: 150 mm
+
+connections:
+  -
+    - CON1: [1]
+    - RED_SHORT.A: [1]
+    - LOOSE.U: [1]
+  -
+    - CON1: [2]
+    - RED_SHORT.B: [1]
+    - LOOSE.V: [1]
+  -
+    - LOOSE.X: [1]
+    - RED_LONG.P: [1]
+    - CON2: [1]
+  -
+    - LOOSE.Y: [1]
+    - RED_LONG.Q: [1]
+    - CON2: [2]
+  -
+    - CON1: [3]
+    - BLACK.J: [1]
+    - CON2: [3]
+  -
+    - CON1: [4]
+    - BLACK.K: [1]
+    - CON2: [4]
+  -
+    - CON1: [5]
+    - GROUND: [1]
+    - LOOSE.Z: [1]
+
+tweak:
+  append:
+    edge [color="#000000" dir=none style=invis]
+    U -- X
+    
+    edge [color="#000000" dir=none style=invis]
+    V -- Y
+
+    subgraph cluster1 {
+      style=invis
+      label=none
+      "X"
+      "Y"
+      "J"
+      "K"
+      "Z"}
+      
+
+
+    
+    
